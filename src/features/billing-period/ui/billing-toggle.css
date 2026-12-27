@@ -1,0 +1,11 @@
+.billing-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  color: var(--color-gray-300);
+}
+
+.billing-toggle__label {
+  line-height: 1.2;
+}

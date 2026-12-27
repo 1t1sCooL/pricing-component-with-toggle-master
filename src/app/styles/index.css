@@ -1,0 +1,82 @@
+:root {
+  --color-gradient-start: hsl(237 73% 79%);
+  --color-gradient-end: hsl(238 63% 64%);
+  --color-blue-50: hsl(240 78% 98%);
+  --color-gray-300: hsl(236 8% 68%);
+  --color-gray-650: hsl(233 13% 49%);
+  --color-gray-700: hsl(232 13% 33%);
+  --color-divider: hsl(0 0% 87%);
+  --color-divider-on-gradient: hsl(0 0% 100% / 0.25);
+  --color-white: hsl(0 0% 100%);
+
+  --gradient-horizontal: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end));
+  --gradient-diagonal: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+  --shadow-card: 0 0.625rem 2.5rem hsl(238 63% 64% / 0.14);
+
+  --font-family: 'Montserrat', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-block-size: 100vh;
+  margin: 0;
+  background:
+    url('../../shared/assets/images/bg-top.svg') no-repeat right top,
+    url('../../shared/assets/images/bg-bottom.svg') no-repeat left bottom,
+    var(--color-blue-50);
+  color: var(--color-gray-650);
+  font-family: var(--font-family);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (max-width: 30em) {
+  body {
+    background-position:
+      left 12.1875rem top -2.25rem,
+      left bottom;
+    background-size: auto, 0 0;
+  }
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

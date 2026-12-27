@@ -1,0 +1,24 @@
+.pricing-table__title {
+  font-size: 2rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.pricing-table__header .billing-toggle {
+  margin-block-start: 2.5rem;
+}
+
+.pricing-table__plans {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 4rem;
+}
+
+@media (max-width: 68.75em) {
+  .pricing-table__plans {
+    flex-direction: column;
+    gap: 2.0625rem;
+    margin-block-start: 5rem;
+  }
+}
