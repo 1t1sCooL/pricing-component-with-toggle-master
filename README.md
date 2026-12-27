@@ -37,7 +37,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Vercel](https://pricing-component-with-toggle-master.vercel.app/)
+- Solution URL: [Vercel](https://pricing-component-with-toggle-maste-nu.vercel.app/)
 - Live Site URL: [mmalabugin.ru/PricingComponentWithToggle](https://mmalabugin.ru/PricingComponentWithToggle/)
 
 ## My process
