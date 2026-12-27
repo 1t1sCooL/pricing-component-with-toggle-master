@@ -58,4 +58,32 @@ describe('PlanCard', () => {
     expect(container.querySelector('.plan-card__price')).toBe(price);
     expect(price?.textContent).toBe('$199.99 per year');
   });
+
+  describe('price animation', () => {
+    const amountIn = (container: HTMLElement) => container.querySelector('.plan-card__amount');
+
+    it('is off by default so the first paint stays static', () => {
+      expect(amountIn(renderCard(basic).container)?.className).toBe('plan-card__amount');
+    });
+
+    it('adds the enter modifier when enabled', () => {
+      const { container } = renderNode(<PlanCard plan={basic} period="monthly" animatePrice />);
+      expect(amountIn(container)?.className).toBe('plan-card__amount plan-card__amount--enter');
+    });
+
+    it('re-creates the amount node on a period change so the animation replays', () => {
+      const { container, rerender } = renderNode(<PlanCard plan={basic} period="monthly" animatePrice />);
+      const before = amountIn(container);
+      rerender(<PlanCard plan={basic} period="annually" animatePrice />);
+      expect(amountIn(container)).not.toBe(before);
+      expect(amountIn(container)?.textContent).toBe('199.99');
+    });
+
+    it('keeps the amount node when only unrelated props re-render', () => {
+      const { container, rerender } = renderNode(<PlanCard plan={basic} period="monthly" animatePrice />);
+      const before = amountIn(container);
+      rerender(<PlanCard plan={basic} period="monthly" animatePrice />);
+      expect(amountIn(container)).toBe(before);
+    });
+  });
 });

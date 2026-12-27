@@ -12,21 +12,23 @@ export interface PricingTableProps {
 
 interface PricingTableState {
   readonly period: BillingPeriod;
+  readonly hasChangedPeriod: boolean;
 }
 
 /** The only stateful node: Inferno has no hooks, so state lives in a class. */
 export class PricingTable extends Component<PricingTableProps, PricingTableState> {
   override state: PricingTableState = {
     period: this.props.initialPeriod ?? DEFAULT_BILLING_PERIOD,
+    hasChangedPeriod: false,
   };
 
   private readonly handlePeriodChange = (period: BillingPeriod): void => {
-    this.setState({ period });
+    this.setState({ period, hasChangedPeriod: true });
   };
 
   override render() {
     const { plans = PLANS } = this.props;
-    const { period } = this.state;
+    const { period, hasChangedPeriod } = this.state;
 
     return (
       <section className="pricing-table" aria-labelledby="pricing-title">
@@ -38,7 +40,7 @@ export class PricingTable extends Component<PricingTableProps, PricingTableState
         </header>
         <div className="pricing-table__plans">
           {plans.map((plan) => (
-            <PlanCard key={plan.id} plan={plan} period={period} />
+            <PlanCard key={plan.id} plan={plan} period={period} animatePrice={hasChangedPeriod} />
           ))}
         </div>
       </section>

@@ -8,14 +8,22 @@
 
 .site-footer a {
   color: var(--color-gradient-end);
-  text-underline-offset: 0.15em;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 100% 0.0625rem;
 }
 
 .site-footer a:hover {
-  text-decoration: none;
+  background-position: right bottom;
+  background-size: 0 0.0625rem;
 }
 
 .site-footer a:focus-visible {
   outline: 0.125rem solid var(--color-gradient-end);
   outline-offset: 0.125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer a {
+    transition: background-size 0.3s ease;
+  }
 }

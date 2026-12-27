@@ -19,6 +19,10 @@ describe('renderApp (prerender)', () => {
     expect(html).not.toContain('199.99');
   });
 
+  it('does not animate the prerendered prices', () => {
+    expect(html).not.toContain('plan-card__amount--enter');
+  });
+
   it('outputs real buttons with explicit types', () => {
     expect(html.match(/<button[^>]*type="button"/g)).toHaveLength(4);
   });
