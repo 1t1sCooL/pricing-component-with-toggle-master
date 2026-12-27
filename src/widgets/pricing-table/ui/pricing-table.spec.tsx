@@ -73,6 +73,15 @@ describe('PricingTable', () => {
       expect(getAllByRole(container, 'article')).toEqual(cards);
     });
 
+    it('animates prices only after the first period change', async () => {
+      const { container } = renderNode(<PricingTable />);
+      const animated = () => container.querySelectorAll('.plan-card__amount--enter').length;
+      expect(animated()).toBe(0);
+
+      await userEvent.click(getByRole(container, 'switch'));
+      expect(animated()).toBe(PLANS.length);
+    });
+
     it('leaves names, features and buttons untouched', async () => {
       const { container } = renderNode(<PricingTable />);
       const before = container.querySelectorAll('.plan-card__name, .plan-card__feature, .plan-card__action');

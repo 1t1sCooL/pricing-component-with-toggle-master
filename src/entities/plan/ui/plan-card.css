@@ -3,6 +3,7 @@
   --plan-card-padding-block-end: 1.875rem;
   --plan-card-padding-inline: 1.9375rem;
 
+  position: relative;
   display: flex;
   flex-direction: column;
   inline-size: 21.875rem;
@@ -14,11 +15,26 @@
   text-align: center;
 }
 
+/* Hover shadow lives on its own layer so only its opacity has to change. */
+.plan-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(--shadow-card-hover);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.plan-card:hover::after {
+  opacity: 1;
+}
+
 .plan-card--featured {
   --plan-card-padding-block-start: 3.625rem;
   --plan-card-padding-block-end: 3.375rem;
 
-  position: relative;
   z-index: 1;
   background: var(--gradient-diagonal);
   color: var(--color-white);
@@ -68,34 +84,48 @@
 }
 
 .plan-card__action {
+  --plan-card-action-fill: var(--gradient-horizontal);
+  --plan-card-action-text: var(--color-white);
+  --plan-card-action-accent: var(--color-gradient-end);
+
+  position: relative;
+  isolation: isolate;
   block-size: 2.75rem;
   margin-block-start: 2rem;
   padding: 0;
   border: 0.0625rem solid transparent;
   border-radius: 0.375rem;
-  background: var(--gradient-horizontal);
-  color: var(--color-white);
+  background: none;
+  color: var(--plan-card-action-text);
   font-size: 0.8125rem;
   letter-spacing: 0.1rem;
   text-transform: uppercase;
   cursor: pointer;
 }
 
+/* Gradients can't be transitioned, so the fill is a layer that fades out. */
+.plan-card__action::before {
+  content: '';
+  position: absolute;
+  inset: -0.0625rem;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--plan-card-action-fill);
+}
+
 .plan-card__action:hover {
-  border-color: var(--color-gradient-end);
-  background: transparent;
-  color: var(--color-gradient-end);
+  border-color: var(--plan-card-action-accent);
+  color: var(--plan-card-action-accent);
+}
+
+.plan-card__action:hover::before {
+  opacity: 0;
 }
 
 .plan-card--featured .plan-card__action {
-  background: var(--color-white);
-  color: var(--color-gradient-end);
-}
-
-.plan-card--featured .plan-card__action:hover {
-  border-color: var(--color-white);
-  background: transparent;
-  color: var(--color-white);
+  --plan-card-action-fill: var(--color-white);
+  --plan-card-action-text: var(--color-gradient-end);
+  --plan-card-action-accent: var(--color-white);
 }
 
 .plan-card__action:focus-visible {
@@ -126,10 +156,43 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .plan-card {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .plan-card::after {
+    transition: opacity 0.35s ease;
+  }
+
+  @media (hover: hover) {
+    .plan-card:hover {
+      transform: translateY(-0.375rem);
+    }
+  }
+
+  .plan-card__amount--enter {
+    animation: plan-card-amount-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   .plan-card__action {
     transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease;
+      border-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.15s ease;
+  }
+
+  .plan-card__action::before {
+    transition: opacity 0.25s ease;
+  }
+
+  .plan-card__action:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes plan-card-amount-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
   }
 }

@@ -12,6 +12,7 @@
   --gradient-horizontal: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end));
   --gradient-diagonal: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
   --shadow-card: 0 0.625rem 2.5rem hsl(238 63% 64% / 0.14);
+  --shadow-card-hover: 0 1.5rem 3.5rem hsl(238 63% 64% / 0.28);
 
   --font-family: 'Montserrat', system-ui, sans-serif;
 }

@@ -7,9 +7,11 @@ import './plan-card.css';
 export interface PlanCardProps {
   readonly plan: Plan;
   readonly period: BillingPeriod;
+  /** Animate the amount when it changes; off for the first (prerendered) paint. */
+  readonly animatePrice?: boolean;
 }
 
-export const PlanCard = ({ plan, period }: PlanCardProps) => {
+export const PlanCard = ({ plan, period, animatePrice = false }: PlanCardProps) => {
   const titleId = `plan-${plan.id}`;
 
   return (
@@ -22,7 +24,12 @@ export const PlanCard = ({ plan, period }: PlanCardProps) => {
       </h2>
       <p className="plan-card__price">
         <span className="plan-card__currency">$</span>
-        {formatPrice(priceOf(plan, period))}
+        <span
+          key={period}
+          className={animatePrice ? 'plan-card__amount plan-card__amount--enter' : 'plan-card__amount'}
+        >
+          {formatPrice(priceOf(plan, period))}
+        </span>
         <span className="visually-hidden"> {PERIOD_SUFFIX[period]}</span>
       </p>
       <ul className="plan-card__features">
